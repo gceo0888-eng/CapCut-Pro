@@ -1,231 +1,220 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <title>CapCut UI Replica</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CapCut Pro - UI Replica</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div class="app-shell">
 
-  <div class="status-bar">
-    <span id="clock">20.17</span>
-    <span class="status-left">◉ ◈ ▰ ▣ •</span>
-    <span class="status-right">◴ VoLTE ▴ ▰ 79% ⚡</span>
-  </div>
-
-  <main id="screens">
-
-    <!-- EDIT -->
-    <section class="screen active" id="screen-edit">
-      <div class="edit-hero">
-        <div class="hero-top">
-          <button class="trial-pill" data-action="trial">
-            <span class="diamond">◆</span>
-            Coba Standar selama 7 hari dengan biaya Rp0
-          </button>
-          <button class="search-round" data-action="search">⌕</button>
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="capcut-logo-splash">
+                <div class="icon-box">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+                <h1>CapCut</h1>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+            <p class="loading-text">Memuat pengalaman editor...</p>
         </div>
+    </div>
 
-        <div class="hero-heading">
-          <span>Video create</span>
-          <h1>Get started <button class="tiny-next">›</button></h1>
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-container">
+        
+        <!-- HEADER / TOP BAR -->
+        <header class="app-header">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="login-prompt">Ketuk untuk masuk</span>
+                    <span class="sync-text">Sinkronkan proyek & template</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" title="Pindai QR"><i class="fa-solid fa-qrcode"></i></button>
+                <button class="icon-btn" title="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <!-- SCROLLABLE CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- PRO BANNER VIP -->
+            <div class="pro-banner">
+                <div class="pro-badge-text">
+                    <div class="pro-title">
+                        <i class="fa-solid fa-crown"></i> <strong>CapCut Pro</strong>
+                    </div>
+                    <p>Nikmati Standar selama 7 hari dengan biaya Rp0</p>
+                </div>
+                <button class="btn-try-pro">Coba</button>
+            </div>
+
+            <!-- HERO ACTION GRID (Video Baru & AutoCut) -->
+            <div class="hero-actions">
+                <div class="action-card primary-action" id="btn-new-video">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="action-label">Video baru</div>
+                </div>
+                <div class="action-card secondary-action" id="btn-autocut">
+                    <div class="icon-circle dark">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="action-label">AutoCut</div>
+                </div>
+            </div>
+
+            <!-- QUICK TOOLS GRID -->
+            <div class="quick-tools-grid">
+                <div class="tool-item">
+                    <i class="fa-solid fa-photo-film" style="color: #60a5fa;"></i>
+                    <span>Edit foto</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-robot" style="color: #c084fc;"></i>
+                    <span>Buat video AI</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-fire" style="color: #f87171;"></i>
+                    <span>Seedance 2.5</span>
+                </div>
+                <div class="tool-item">
+                    <i class="fa-solid fa-face-smile" style="color: #34d399;"></i>
+                    <span>Retouch</span>
+                </div>
+            </div>
+
+            <!-- TAB TABS: PROYEK & PUSTAKA -->
+            <div class="library-section">
+                <div class="library-header">
+                    <div class="tabs-filter">
+                        <span class="tab active" data-tab="proyek">Proyek</span>
+                        <span class="tab" data-tab="dihasilkan">Dihasilkan</span>
+                        <span class="tab" data-tab="ruang">Ruang</span>
+                        <span class="tab" data-tab="galeri">Galeri</span>
+                    </div>
+                    <div class="library-actions">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-arrow-down-up"></i>
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </div>
+                </div>
+
+                <!-- SUB-FILTER (Semua, Video, Foto, dll) -->
+                <div class="sub-filter-chips">
+                    <button class="chip active">Semua</button>
+                    <button class="chip">Video</button>
+                    <button class="chip">Foto</button>
+                    <button class="chip">Template</button>
+                </div>
+
+                <!-- PROJECT CONTENT CONTAINER -->
+                <div class="project-container">
+                    <div class="empty-project-state" id="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h3>Belum ada proyek</h3>
+                        <p>Proyek Anda akan muncul di sini. Mulai buat sekarang.</p>
+                        <button class="btn-create-project" id="btn-create-empty">
+                            <i class="fa-solid fa-plus"></i> Buat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSPIRATION / TEMPLATE FEED -->
+            <div class="inspiration-section">
+                <div class="section-title">
+                    <span>Remix konten viral</span>
+                    <a href="#" class="see-more">Lihat semua ›</a>
+                </div>
+                <div class="template-scroll">
+                    <div class="template-card">
+                        <div class="template-thumb" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                            <span class="badge-tag">DUCK ✨</span>
+                            <span class="duration">00:14</span>
+                        </div>
+                        <p class="template-desc">Transformasi gaya sinematik tren terbaru</p>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-thumb" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+                            <span class="badge-tag">LOVE 💖</span>
+                            <span class="duration">00:09</span>
+                        </div>
+                        <p class="template-desc">Template transisi estetika mulus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER LINKS -->
+            <div class="app-footer-links">
+                <a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Lihat riwayat ›</a>
+                <a href="#"><i class="fa-solid fa-circle-info"></i> Pusat Bantuan ›</a>
+            </div>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-target="edit">
+                <i class="fa-solid fa-scissors"></i>
+                <span>Edit</span>
+            </div>
+            <div class="nav-item" data-target="template">
+                <i class="fa-solid fa-clapperboard"></i>
+                <span>Template</span>
+            </div>
+            <div class="nav-item" data-target="lab-ai">
+                <i class="fa-solid fa-wand-magic"></i>
+                <span>Lab AI</span>
+            </div>
+            <div class="nav-item" data-target="pustaka">
+                <i class="fa-solid fa-folder"></i>
+                <span>Pustaka</span>
+            </div>
+            <div class="nav-item" data-target="saya">
+                <i class="fa-solid fa-user-large"></i>
+                <span>Saya</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- MODAL POPUP BUAT PROYEK BARU -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Buat Proyek Baru</h3>
+                <i class="fa-solid fa-xmark" id="close-modal"></i>
+            </div>
+            <div class="modal-body">
+                <p>Pilih media atau mulai dengan kanvas kosong untuk mengedit video Anda.</p>
+                <div class="modal-options">
+                    <button class="modal-opt-btn primary" id="btn-select-media">
+                        <i class="fa-solid fa-photo-film"></i> Pilih dari Galeri
+                    </button>
+                    <button class="modal-opt-btn" id="btn-blank-canvas">
+                        <i class="fa-solid fa-video"></i> Kanvas Kosong
+                    </button>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <div class="create-cards">
-          <button class="create-card" data-action="new-video">
-            <span class="create-icon">＋</span>
-            <b>Video baru</b>
-          </button>
-          <button class="create-card" data-action="new-photo">
-            <span class="create-icon photo-icon">▣</span>
-            <b>Edit foto</b>
-            <small>Seedream 5.5</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="tools-grid" id="toolsGrid"></div>
-
-      <button class="floating-promo" data-action="trial">
-        <span>🧸</span>
-        <b>×</b>
-      </button>
-    </section>
-
-    <!-- TEMPLATE -->
-    <section class="screen" id="screen-template">
-      <div class="template-search-row">
-        <label class="search-box">
-          <input id="templateSearch" type="search" placeholder="Cari CapCut">
-          <button data-action="search-template">⌕</button>
-        </label>
-        <button class="autocut-shortcut" data-action="autocut">
-          <span>▣</span><small>AutoCut</small>
-        </button>
-      </div>
-
-      <div class="template-categories" id="templateCategories">
-        <button class="category">Mengikuti</button>
-        <button class="category selected">For you</button>
-        <button class="category">Seedance 2.0 🔥</button>
-        <button class="category">Selfie</button>
-        <button class="category">Vlog</button>
-        <button class="category">Beat</button>
-      </div>
-
-      <div class="template-feed" id="templateFeed"></div>
-    </section>
-
-    <!-- LAB AI -->
-    <section class="screen lab-screen" id="screen-lab">
-      <div class="lab-top">
-        <span class="credit-pill">✦ <b>0</b></span>
-        <button class="history-button" data-action="history">◷</button>
-      </div>
-
-      <h1 class="lab-title">Apa yang akan kita buat hari ini?</h1>
-
-      <div class="viral-card">
-        <div class="viral-strip">
-          <div class="viral-image viral-one"><span>DUCK</span></div>
-          <div class="viral-image viral-two"><span>✨</span></div>
-          <div class="viral-image viral-three"><span>00:14</span></div>
-          <div class="viral-image viral-four"><span>LOVE</span></div>
-          <div class="viral-image viral-five"><span>2026</span></div>
-        </div>
-        <div class="viral-caption">Remix konten viral <span>›</span></div>
-      </div>
-
-      <div class="lab-actions">
-        <button data-action="new-photo">▧　Edit foto cepat</button>
-        <button data-action="autocut">▣　AutoCut</button>
-        <button data-action="ai-video">▣　Buat video AI</button>
-        <button data-action="seedance">✦　Coba Seedance 2.5 Flash</button>
-      </div>
-
-      <div class="prompt-box">
-        <textarea id="aiPrompt" placeholder="Ubah Foto jadi Video Bergerak"></textarea>
-        <div class="prompt-bottom">
-          <button data-action="new-photo">＋</button>
-          <button data-action="ai-tools">❖</button>
-          <button class="mic-button" data-action="voice">♩</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- LIBRARY -->
-    <section class="screen" id="screen-library">
-      <div class="library-heading">
-        <h1>Pustaka</h1>
-        <div>
-          <button data-action="search-library">⌕</button>
-          <button data-action="sort">⇅</button>
-          <button data-action="more">•••</button>
-        </div>
-      </div>
-
-      <div class="library-tabs">
-        <button class="active">Proyek</button>
-        <button>Dihasilkan</button>
-        <button>Ruang</button>
-        <button>Galeri</button>
-        <button>Sampah</button>
-      </div>
-
-      <div class="library-filters">
-        <button class="active">Semua</button>
-        <button>Video</button>
-        <button>Foto</button>
-        <button>Template</button>
-        <button>Kamera</button>
-      </div>
-
-      <div class="library-content" id="libraryContent">
-        <div class="empty-library">
-          <div class="archive-icon">▱</div>
-          <h2>Belum ada proyek</h2>
-          <p>Proyek Anda akan muncul di sini.<br>Mulai buat sekarang.</p>
-          <button class="outline-create" data-action="new-video">＋ Buat</button>
-        </div>
-      </div>
-
-      <button class="create-floating" data-action="new-video">⊞ Buat</button>
-    </section>
-
-    <!-- PROFILE -->
-    <section class="screen profile-screen" id="screen-profile">
-      <div class="profile-settings">
-        <button data-action="settings">⚙</button>
-      </div>
-
-      <button class="profile-account" data-action="login">
-        <span class="avatar">●</span>
-        <span class="account-copy">
-          <b>Ketuk untuk masuk</b>
-          <small>untuk menyinkronkan proyek dan tem...</small>
-        </span>
-        <span class="chevron">›</span>
-      </button>
-
-      <div class="standard-card">
-        <div class="standard-heading">
-          <b><span class="diamond">◆</span> Standar</b>
-          <button data-action="trial">Dapatkan uji coba gratis</button>
-        </div>
-        <p>Nikmati Standar selama 7 hari dengan biaya Rp0</p>
-        <div class="standard-features">
-          <button data-action="feature">♧<small>Materi</small></button>
-          <button data-action="feature">❖<small>Alat Pro</small></button>
-          <button data-action="feature">✧<small>Efek AI</small></button>
-          <button data-action="feature">▣<small>Retouch</small></button>
-        </div>
-      </div>
-
-      <div class="profile-links">
-        <button data-action="history"><span>◷</span> Lihat riwayat <b>›</b></button>
-        <button data-action="help"><span>ⓘ</span> Pusat Bantuan <b>›</b></button>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-screen="edit">
-      <span class="nav-icon">✂</span><small>Edit</small>
-    </button>
-    <button class="nav-item" data-screen="template">
-      <span class="nav-icon">◫</span><small>Template</small>
-    </button>
-    <button class="nav-item" data-screen="lab">
-      <span class="nav-icon">✥</span><small>Lab AI</small>
-    </button>
-    <button class="nav-item" data-screen="library">
-      <span class="nav-icon">▱</span><small>Pustaka</small>
-    </button>
-    <button class="nav-item" data-screen="profile">
-      <span class="nav-icon">♙</span><small>Saya</small>
-    </button>
-  </nav>
-
-  <div class="system-navigation"><span></span></div>
-</div>
-
-<input type="file" id="videoPicker" accept="video/*" multiple hidden>
-<input type="file" id="photoPicker" accept="image/*" multiple hidden>
-<div class="toast" id="toast"></div>
-
-<div class="modal-backdrop" id="modal">
-  <div class="modal">
-    <button class="modal-close" data-action="close-modal">×</button>
-    <h2 id="modalTitle">CapCut UI</h2>
-    <p id="modalText">Fitur demo antarmuka.</p>
-    <button class="modal-ok" data-action="close-modal">Mengerti</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+    <script src="scrip.js"></script>
 </body>
 </html>
