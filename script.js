@@ -1,81 +1,76 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Loading Screen Simulation
+    // 1. Loading Screen (Hilang otomatis setelah 1 detik tanpa stuck)
     const loadingScreen = document.getElementById("loading-screen");
-    
     setTimeout(() => {
-        loadingScreen.classList.add("fade-out");
-    }, 1200);
+        if (loadingScreen) {
+            loadingScreen.classList.add("fade-out");
+        }
+    }, 1000);
 
-    // 2. Bottom Navigation Tab Switching
+    // 2. Navigasi Bawah (Tab Switching: Edit, Template, Lab AI, Pustaka, Saya)
     const navItems = document.querySelectorAll(".bottom-nav .nav-item");
+    const tabPanes = document.querySelectorAll(".tab-pane");
+    const fabCreate = document.getElementById("fab-create");
+
     navItems.forEach(item => {
         item.addEventListener("click", () => {
             navItems.forEach(nav => nav.classList.remove("active"));
             item.classList.add("active");
-            
-            const target = item.getAttribute("data-target");
-            console.log(`Berpindah ke tab: ${target}`);
+
+            const targetId = item.getAttribute("data-target");
+            tabPanes.forEach(pane => {
+                pane.classList.remove("active");
+                if (pane.id === targetId) {
+                    pane.classList.add("active");
+                }
+            });
+
+            // Tampilkan tombol FAB (+) hanya di tab Edit (Beranda)
+            if (targetId === "pane-edit") {
+                fabCreate.style.display = "block";
+            } else {
+                fabCreate.style.display = "none";
+            }
         });
     });
 
-    // 3. Project Filter Tabs (Proyek, Dihasilkan, Ruang, Galeri)
-    const libraryTabs = document.querySelectorAll(".tabs-filter .tab");
-    libraryTabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            libraryTabs.forEach(t => t.classList.remove("active"));
-            tab.classList.add("active");
-        });
-    });
-
-    // Sub-filter chips (Semua, Video, Foto, Template)
-    const chips = document.querySelectorAll(".sub-filter-chips .chip");
-    chips.forEach(chip => {
-        chip.addEventListener("click", () => {
-            chips.forEach(c => c.classList.remove("active"));
-            chip.classList.add("active");
-        });
-    });
-
-    // 4. Modal Popup Handling (Video Baru / Buat Proyek)
-    const modalOverlay = document.getElementById("project-modal");
-    const btnNewVideo = document.getElementById("btn-new-video");
-    const btnCreateEmpty = document.getElementById("btn-create-empty");
-    const closeModal = document.getElementById("close-modal");
+    // 3. Modal Popup Buat Proyek Baru
+    const modalOverlay = document.getElementById("create-modal");
+    const btnOpenModal = document.getElementById("btn-open-modal");
+    const fabBtn = document.getElementById("fab-create");
 
     function openModal() {
         modalOverlay.classList.add("active");
     }
 
-    function closeModalFn() {
+    function closeModal() {
         modalOverlay.classList.remove("active");
     }
 
-    if (btnNewVideo) btnNewVideo.addEventListener("click", openModal);
-    if (btnCreateEmpty) btnCreateEmpty.addEventListener("click", openModal);
-    if (closeModal) closeModal.addEventListener("click", closeModalFn);
+    if (btnOpenModal) btnOpenModal.addEventListener("click", openModal);
+    if (fabBtn) fabBtn.addEventListener("click", openModal);
 
-    // Tutup modal jika klik di luar kartu
     modalOverlay.addEventListener("click", (e) => {
         if (e.target === modalOverlay) {
-            closeModalFn();
+            closeModal();
         }
     });
 
-    // Aksi tombol dalam modal
-    const btnSelectMedia = document.getElementById("btn-select-media");
-    const btnBlankCanvas = document.getElementById("btn-blank-canvas");
+    // Aksi klik opsi di modal
+    const modalVideoBaru = document.getElementById("modal-video-baru");
+    const modalEditFoto = document.getElementById("modal-edit-foto");
 
-    if (btnSelectMedia) {
-        btnSelectMedia.addEventListener("click", () => {
-            alert("Membuka galeri media perangkat (Simulasi UI CapCut)...");
-            closeModalFn();
+    if (modalVideoBaru) {
+        modalVideoBaru.addEventListener("click", () => {
+            alert("Membuka galeri untuk Video Baru...");
+            closeModal();
         });
     }
 
-    if (btnBlankCanvas) {
-        btnBlankCanvas.addEventListener("click", () => {
-            alert("Membuka editor kanvas kosong (Simulasi UI CapCut)...");
-            closeModalFn();
+    if (modalEditFoto) {
+        modalEditFoto.addEventListener("click", () => {
+            alert("Membuka editor foto Seedream 5.5...");
+            closeModal();
         });
     }
 });
