@@ -3,213 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CapCut Pro - UI Replica</title>
+    <title>CapCut UI Replica</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- LOADING SCREEN -->
+    <!-- LOADING SCREEN (Sesuai Video: Background Putih & Logo Hitam) -->
     <div id="loading-screen">
         <div class="loader-content">
             <div class="capcut-logo-splash">
-                <div class="icon-box">
+                <div class="icon-box-splash">
                     <i class="fa-solid fa-play"></i>
                 </div>
                 <h1>CapCut</h1>
             </div>
-            <div class="progress-bar-container">
-                <div class="progress-bar"></div>
-            </div>
-            <p class="loading-text">Memuat pengalaman editor...</p>
         </div>
     </div>
 
     <!-- MAIN APP CONTAINER -->
     <div class="app-container">
         
-        <!-- HEADER / TOP BAR -->
-        <header class="app-header">
-            <div class="user-profile">
-                <div class="avatar">
-                    <i class="fa-solid fa-user"></i>
+        <!-- ================= TAB 1: EDIT (BERANDA) ================= -->
+        <div class="tab-pane active" id="pane-edit">
+            <!-- TOP BAR -->
+            <div class="home-top-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari CapCut" readonly>
                 </div>
-                <div class="user-info">
-                    <span class="login-prompt">Ketuk untuk masuk</span>
-                    <span class="sync-text">Sinkronkan proyek & template</span>
+                <div class="top-bar-icons">
+                    <i class="fa-solid fa-qrcode" title="Scan"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles" title="AutoCut"></i>
                 </div>
             </div>
-            <div class="header-actions">
-                <button class="icon-btn" title="Pindai QR"><i class="fa-solid fa-qrcode"></i></button>
-                <button class="icon-btn" title="Pengaturan"><i class="fa-solid fa-gear"></i></button>
-            </div>
-        </header>
 
-        <!-- SCROLLABLE CONTENT AREA -->
-        <main class="main-content">
-            
-            <!-- PRO BANNER VIP -->
-            <div class="pro-banner">
-                <div class="pro-badge-text">
-                    <div class="pro-title">
-                        <i class="fa-solid fa-crown"></i> <strong>CapCut Pro</strong>
+            <!-- SUB HEADER TABS (Following, For you, dll) -->
+            <div class="feed-tabs-header">
+                <span class="feed-tab">Mengikuti</span>
+                <span class="feed-tab active">For you</span>
+                <span class="feed-tab">Spark ✨</span>
+                <span class="feed-tab">Seedance 2.0 🔥</span>
+                <span class="feed-tab">Vlog</span>
+            </div>
+
+            <!-- FEED MASONRY GRID -->
+            <div class="feed-scroll-content">
+                <div class="feed-grid">
+                    <!-- Card 1 -->
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: linear-gradient(135deg, #a855f7, #ec4899);">
+                            <span class="tag-badge">Standar</span>
+                            <div class="card-bottom-info">
+                                <span class="view-count"><i class="fa-solid fa-play"></i> 388.3K</span>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <div class="author-avatar" style="background:#3b82f6;">M</div>
+                            <p>Camera Film [LE] Mr. POGI</p>
+                        </div>
                     </div>
+                    <!-- Card 2 -->
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300') center/cover;">
+                            <div class="card-bottom-info">
+                                <span class="view-count"><i class="fa-solid fa-play"></i> 109.7K</span>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <div class="author-avatar" style="background:#ec4899;">E</div>
+                            <p>sabar - sabar itu sakit tapi hadiahnya selangit...</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300') center/cover;">
+                            <span class="tag-badge">Standar</span>
+                            <div class="card-bottom-info">
+                                <span class="view-count"><i class="fa-solid fa-play"></i> 45.3K</span>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <div class="author-avatar" style="background:#10b981;">C</div>
+                            <p>ku nikmati semampuku</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300') center/cover;">
+                            <div class="card-bottom-info">
+                                <span class="view-count"><i class="fa-solid fa-play"></i> 19K</span>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <div class="author-avatar" style="background:#f59e0b;">K</div>
+                            <p>kata kata</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 2: TEMPLATE ================= -->
+        <div class="tab-pane" id="pane-template">
+            <div class="tab-header-title">Template Pilihan</div>
+            <div class="template-page-content">
+                <div class="feed-grid">
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                            <span class="tag-badge">DUCK ✨</span>
+                            <span class="duration-badge">00:14</span>
+                        </div>
+                        <p class="card-title-simple">Remix konten viral tren sinematik</p>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-thumb" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+                            <span class="tag-badge">LOVE 💖</span>
+                            <span class="duration-badge">00:20</span>
+                        </div>
+                        <p class="card-title-simple">Transisi foto estetik bersama pasangan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 3: LAB AI ================= -->
+        <div class="tab-pane" id="pane-lab-ai">
+            <div class="lab-ai-header">
+                <div class="ai-title-top">Apa yang akan kita buat hari ini?</div>
+                <div class="ai-top-badge"><i class="fa-solid fa-coins"></i> +0</div>
+            </div>
+            
+            <div class="lab-ai-content">
+                <div class="remix-banner">
+                    <div class="remix-banner-thumb">DUCK ✨</div>
+                    <div class="remix-info">
+                        <strong>Remix konten viral ›</strong>
+                        <p>Buat ulang video populer dengan gaya Anda</p>
+                    </div>
+                </div>
+
+                <div class="ai-tools-list">
+                    <div class="ai-tool-row"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit foto cepat</div>
+                    <div class="ai-tool-row"><i class="fa-solid fa-film"></i> AutoCut</div>
+                    <div class="ai-tool-row"><i class="fa-solid fa-robot"></i> Buat video AI</div>
+                    <div class="ai-tool-row"><i class="fa-solid fa-fire"></i> Coba Seedance 2.5 Flash</div>
+                </div>
+            </div>
+
+            <div class="ai-bottom-bar">
+                <input type="text" placeholder="Ubah Foto jadi Video Bergerak">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-table-cells"></i>
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+        </div>
+
+        <!-- ================= TAB 4: PUSTAKA ================= -->
+        <div class="tab-pane" id="pane-pustaka">
+            <div class="pustaka-header">
+                <h2>Pustaka</h2>
+                <div class="pustaka-icons">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-arrow-down-up-wide-narrow"></i>
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+            </div>
+
+            <div class="pustaka-subtabs">
+                <span class="p-tab active">Proyek</span>
+                <span class="p-tab">Dihasilkan</span>
+                <span class="p-tab">Ruang</span>
+                <span class="p-tab">Galeri</span>
+                <span class="p-tab">Sampah</span>
+            </div>
+
+            <div class="pustaka-chips">
+                <button class="chip active">Semua</button>
+                <button class="chip">Video</button>
+                <button class="chip">Foto</button>
+                <button class="chip">Template</button>
+                <button class="chip">Kamera</button>
+            </div>
+
+            <div class="empty-project-box">
+                <div class="folder-icon-large"><i class="fa-solid fa-folder-open"></i></div>
+                <h3>Belum ada proyek</h3>
+                <p>Proyek Anda akan muncul di sini. Mulai buat sekarang.</p>
+                <button class="btn-buat-proyek" id="btn-open-modal"><i class="fa-solid fa-plus"></i> Buat</button>
+            </div>
+        </div>
+
+        <!-- ================= TAB 5: SAYA ================= -->
+        <div class="tab-pane" id="pane-saya">
+            <div class="saya-profile-card">
+                <div class="saya-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="saya-user-text">
+                    <strong>Ketuk untuk masuk</strong>
+                    <span>untuk menyinkronkan proyek dan template...</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="standar-banner">
+                <div class="standar-left">
+                    <div class="standar-title"><i class="fa-solid fa-crown"></i> <strong>Standar</strong></div>
                     <p>Nikmati Standar selama 7 hari dengan biaya Rp0</p>
                 </div>
-                <button class="btn-try-pro">Coba</button>
+                <button class="btn-uji-coba">Dapatkan uji coba gratis</button>
             </div>
 
-            <!-- HERO ACTION GRID (Video Baru & AutoCut) -->
-            <div class="hero-actions">
-                <div class="action-card primary-action" id="btn-new-video">
-                    <div class="icon-circle">
-                        <i class="fa-solid fa-plus"></i>
-                    </div>
-                    <div class="action-label">Video baru</div>
-                </div>
-                <div class="action-card secondary-action" id="btn-autocut">
-                    <div class="icon-circle dark">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <div class="action-label">AutoCut</div>
-                </div>
+            <div class="saya-grid-tools">
+                <div class="s-tool"><i class="fa-solid fa-book"></i> Materi</div>
+                <div class="s-tool"><i class="fa-solid fa-toolbox"></i> Alat Pro</div>
+                <div class="s-tool"><i class="fa-solid fa-wand-magic"></i> Efek AI</div>
+                <div class="s-tool"><i class="fa-solid fa-face-smile"></i> Retouch</div>
             </div>
 
-            <!-- QUICK TOOLS GRID -->
-            <div class="quick-tools-grid">
-                <div class="tool-item">
-                    <i class="fa-solid fa-photo-film" style="color: #60a5fa;"></i>
-                    <span>Edit foto</span>
-                </div>
-                <div class="tool-item">
-                    <i class="fa-solid fa-robot" style="color: #c084fc;"></i>
-                    <span>Buat video AI</span>
-                </div>
-                <div class="tool-item">
-                    <i class="fa-solid fa-fire" style="color: #f87171;"></i>
-                    <span>Seedance 2.5</span>
-                </div>
-                <div class="tool-item">
-                    <i class="fa-solid fa-face-smile" style="color: #34d399;"></i>
-                    <span>Retouch</span>
-                </div>
+            <div class="saya-menu-list">
+                <div class="menu-row"><span><i class="fa-solid fa-clock-rotate-left"></i> Lihat riwayat</span> <i class="fa-solid fa-chevron-right"></i></div>
+                <div class="menu-row"><span><i class="fa-solid fa-circle-question"></i> Pusat Bantuan</span> <i class="fa-solid fa-chevron-right"></i></div>
             </div>
+        </div>
 
-            <!-- TAB TABS: PROYEK & PUSTAKA -->
-            <div class="library-section">
-                <div class="library-header">
-                    <div class="tabs-filter">
-                        <span class="tab active" data-tab="proyek">Proyek</span>
-                        <span class="tab" data-tab="dihasilkan">Dihasilkan</span>
-                        <span class="tab" data-tab="ruang">Ruang</span>
-                        <span class="tab" data-tab="galeri">Galeri</span>
-                    </div>
-                    <div class="library-actions">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <i class="fa-solid fa-arrow-down-up"></i>
-                        <i class="fa-solid fa-ellipsis-vertical"></i>
-                    </div>
-                </div>
+        <!-- FLOATING ACTION BUTTON (Tombol + Buat Proyek di Beranda) -->
+        <div class="fab-create-container" id="fab-create">
+            <div class="fab-btn"><i class="fa-solid fa-plus"></i></div>
+        </div>
 
-                <!-- SUB-FILTER (Semua, Video, Foto, dll) -->
-                <div class="sub-filter-chips">
-                    <button class="chip active">Semua</button>
-                    <button class="chip">Video</button>
-                    <button class="chip">Foto</button>
-                    <button class="chip">Template</button>
-                </div>
-
-                <!-- PROJECT CONTENT CONTAINER -->
-                <div class="project-container">
-                    <div class="empty-project-state" id="empty-state">
-                        <div class="empty-icon">
-                            <i class="fa-solid fa-film"></i>
-                        </div>
-                        <h3>Belum ada proyek</h3>
-                        <p>Proyek Anda akan muncul di sini. Mulai buat sekarang.</p>
-                        <button class="btn-create-project" id="btn-create-empty">
-                            <i class="fa-solid fa-plus"></i> Buat
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- INSPIRATION / TEMPLATE FEED -->
-            <div class="inspiration-section">
-                <div class="section-title">
-                    <span>Remix konten viral</span>
-                    <a href="#" class="see-more">Lihat semua ›</a>
-                </div>
-                <div class="template-scroll">
-                    <div class="template-card">
-                        <div class="template-thumb" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
-                            <span class="badge-tag">DUCK ✨</span>
-                            <span class="duration">00:14</span>
-                        </div>
-                        <p class="template-desc">Transformasi gaya sinematik tren terbaru</p>
-                    </div>
-                    <div class="template-card">
-                        <div class="template-thumb" style="background: linear-gradient(135deg, #ec4899, #be185d);">
-                            <span class="badge-tag">LOVE 💖</span>
-                            <span class="duration">00:09</span>
-                        </div>
-                        <p class="template-desc">Template transisi estetika mulus</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FOOTER LINKS -->
-            <div class="app-footer-links">
-                <a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Lihat riwayat ›</a>
-                <a href="#"><i class="fa-solid fa-circle-info"></i> Pusat Bantuan ›</a>
-            </div>
-
-        </main>
-
-        <!-- BOTTOM NAVIGATION BAR -->
+        <!-- BOTTOM NAVIGATION BAR (Sesuai Video) -->
         <nav class="bottom-nav">
-            <div class="nav-item active" data-target="edit">
+            <div class="nav-item active" data-target="pane-edit">
                 <i class="fa-solid fa-scissors"></i>
                 <span>Edit</span>
             </div>
-            <div class="nav-item" data-target="template">
+            <div class="nav-item" data-target="pane-template">
                 <i class="fa-solid fa-clapperboard"></i>
                 <span>Template</span>
             </div>
-            <div class="nav-item" data-target="lab-ai">
-                <i class="fa-solid fa-wand-magic"></i>
+            <div class="nav-item" data-target="pane-lab-ai">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
                 <span>Lab AI</span>
             </div>
-            <div class="nav-item" data-target="pustaka">
+            <div class="nav-item" data-target="pane-pustaka">
                 <i class="fa-solid fa-folder"></i>
                 <span>Pustaka</span>
             </div>
-            <div class="nav-item" data-target="saya">
-                <i class="fa-solid fa-user-large"></i>
+            <div class="nav-item" data-target="pane-saya">
+                <i class="fa-solid fa-user"></i>
                 <span>Saya</span>
             </div>
         </nav>
 
     </div>
 
-    <!-- MODAL POPUP BUAT PROYEK BARU -->
-    <div class="modal-overlay" id="project-modal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3>Buat Proyek Baru</h3>
-                <i class="fa-solid fa-xmark" id="close-modal"></i>
-            </div>
-            <div class="modal-body">
-                <p>Pilih media atau mulai dengan kanvas kosong untuk mengedit video Anda.</p>
-                <div class="modal-options">
-                    <button class="modal-opt-btn primary" id="btn-select-media">
-                        <i class="fa-solid fa-photo-film"></i> Pilih dari Galeri
-                    </button>
-                    <button class="modal-opt-btn" id="btn-blank-canvas">
-                        <i class="fa-solid fa-video"></i> Kanvas Kosong
-                    </button>
+    <!-- MODAL POPUP BUAT VIDEO BARU / EDIT FOTO -->
+    <div class="modal-overlay" id="create-modal">
+        <div class="modal-sheet">
+            <div class="modal-header-handle"></div>
+            <div class="modal-actions-grid">
+                <div class="modal-action-item blue" id="modal-video-baru">
+                    <div class="m-icon"><i class="fa-solid fa-plus"></i></div>
+                    <span>Video baru</span>
+                </div>
+                <div class="modal-action-item" id="modal-edit-foto">
+                    <div class="m-icon"><i class="fa-solid fa-image"></i></div>
+                    <span>Edit foto</span>
+                    <span class="sub-badge">Seedream 5.5</span>
                 </div>
             </div>
         </div>
