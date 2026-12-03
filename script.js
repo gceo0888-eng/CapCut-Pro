@@ -1,76 +1,45 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Loading Screen (Hilang otomatis setelah 1 detik tanpa stuck)
-    const loadingScreen = document.getElementById("loading-screen");
+// Fungsi Navigasi Bawah
+function switchTab(tabName, element) {
+    // 1. Sembunyikan semua konten tab
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // 2. Tampilkan tab yang dipilih
+    document.getElementById('tab-' + tabName).classList.add('active');
+
+    // 3. Atur status active di bottom nav
+    document.querySelectorAll('.nav-item').forEach(nav => {
+        nav.classList.remove('active');
+    });
+    element.classList.add('active');
+}
+
+// Fungsi Custom Alert (Biar gak pake alert bawaan browser yang jelek)
+function showAlert(message) {
+    const alertBox = document.getElementById('custom-alert');
+    const alertText = document.getElementById('alert-text');
+    
+    alertText.innerText = message;
+    alertBox.style.display = 'block';
+    
     setTimeout(() => {
-        if (loadingScreen) {
-            loadingScreen.classList.add("fade-out");
-        }
-    }, 1000);
+        alertBox.style.display = 'none';
+    }, 1500);
+}
 
-    // 2. Navigasi Bawah (Tab Switching: Edit, Template, Lab AI, Pustaka, Saya)
-    const navItems = document.querySelectorAll(".bottom-nav .nav-item");
-    const tabPanes = document.querySelectorAll(".tab-pane");
-    const fabCreate = document.getElementById("fab-create");
-
-    navItems.forEach(item => {
-        item.addEventListener("click", () => {
-            navItems.forEach(nav => nav.classList.remove("active"));
-            item.classList.add("active");
-
-            const targetId = item.getAttribute("data-target");
-            tabPanes.forEach(pane => {
-                pane.classList.remove("active");
-                if (pane.id === targetId) {
-                    pane.classList.add("active");
-                }
-            });
-
-            // Tampilkan tombol FAB (+) hanya di tab Edit (Beranda)
-            if (targetId === "pane-edit") {
-                fabCreate.style.display = "block";
-            } else {
-                fabCreate.style.display = "none";
-            }
-        });
+// Logika kecil buat filter tab di Template (biar ada interaksinya)
+document.querySelectorAll('.t-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        document.querySelectorAll('.t-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
     });
+});
 
-    // 3. Modal Popup Buat Proyek Baru
-    const modalOverlay = document.getElementById("create-modal");
-    const btnOpenModal = document.getElementById("btn-open-modal");
-    const fabBtn = document.getElementById("fab-create");
-
-    function openModal() {
-        modalOverlay.classList.add("active");
-    }
-
-    function closeModal() {
-        modalOverlay.classList.remove("active");
-    }
-
-    if (btnOpenModal) btnOpenModal.addEventListener("click", openModal);
-    if (fabBtn) fabBtn.addEventListener("click", openModal);
-
-    modalOverlay.addEventListener("click", (e) => {
-        if (e.target === modalOverlay) {
-            closeModal();
-        }
+// Logika filter di Pustaka
+document.querySelectorAll('.lib-filters button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.lib-filters button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
     });
-
-    // Aksi klik opsi di modal
-    const modalVideoBaru = document.getElementById("modal-video-baru");
-    const modalEditFoto = document.getElementById("modal-edit-foto");
-
-    if (modalVideoBaru) {
-        modalVideoBaru.addEventListener("click", () => {
-            alert("Membuka galeri untuk Video Baru...");
-            closeModal();
-        });
-    }
-
-    if (modalEditFoto) {
-        modalEditFoto.addEventListener("click", () => {
-            alert("Membuka editor foto Seedream 5.5...");
-            closeModal();
-        });
-    }
 });
