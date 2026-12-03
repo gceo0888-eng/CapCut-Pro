@@ -3,126 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>CapCut Pro</title>
-    
-    <!-- MEMANGGIL FILE CSS -->
+    <title>CapCut - Video Editor</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Memanggil Font mirip CapCut -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- UI SPLASH SCREEN -->
-    <div id="screen-splash">
-        <div class="splash-logo">
-            <h1>Cap<span>Cut</span></h1>
+    <!-- TAB 1: EDIT (GET STARTED) -->
+    <div id="tab-edit" class="tab-content active">
+        <!-- Header Atas -->
+        <div class="header-top">
+            <div class="promo-banner-top">
+                <span>💎 Coba Standar selama 7 hari dengan biaya Rp0</span>
+                <div class="search-icon">🔍</div>
+            </div>
         </div>
-        <div class="splash-text">Pro Version</div>
-    </div>
 
-    <!-- UI HALAMAN IZIN -->
-    <div id="screen-permission" class="hidden">
-        <div class="perm-card">
-            <h1>Akses Diperlukan</h1>
-            <p>CapCut Pro memerlukan beberapa akses berikut:</p>
-            <div class="perm-list">
-                <div class="perm-item">
-                    <div class="perm-icon">📷</div>
-                    <div class="perm-text"><h4>Kamera & Mikrofon</h4><span>Untuk merekam video</span></div>
+        <!-- Konten Utama Edit -->
+        <div class="content-scroll">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <p>Video create</p>
+                    <h1>Get started <span>></span></h1>
                 </div>
-                <div class="perm-item">
-                    <div class="perm-icon">📁</div>
-                    <div class="perm-text"><h4>Penyimpanan</h4><span>Untuk menyimpan project</span></div>
+                
+                <div class="hero-cards">
+                    <div class="card-btn" onclick="showAlert('Fitur Video Baru')">
+                        <div class="icon-plus">+</div>
+                        <span>Video baru</span>
+                    </div>
+                    <div class="card-btn" onclick="showAlert('Fitur Edit Foto')">
+                        <span class="badge-seedream">Seedream 5.5</span>
+                        <div class="icon-photo">🖼️</div>
+                        <span>Edit foto</span>
+                    </div>
                 </div>
             </div>
-            <button class="btn btn-primary" onclick="requestNativePermissions()">Izinkan Semua Akses</button>
-        </div>
-    </div>
 
-    <!-- UI LOADING -->
-    <div id="screen-loading" class="hidden">
-        <div class="spinner"></div>
-        <div class="loading-text">Menyiapkan ruang kerja...</div>
-    </div>
-
-    <!-- UI DASHBOARD UTAMA -->
-    <div id="screen-dashboard" class="hidden">
-        <div class="header">
-            <div class="logo-small">
-                <div class="logo-icon">CC</div> CapCut Pro
+            <!-- Grid Menu -->
+            <div class="grid-menu-3">
+                <div class="menu-item" onclick="showAlert('AutoCut')"><div class="icon">⚡</div><span>AutoCut</span></div>
+                <div class="menu-item" onclick="showAlert('Retouch')"><div class="icon">💆</div><span>Retouch</span></div>
+                <div class="menu-item" onclick="showAlert('Pembuat AI')"><div class="icon">✨</div><span>Pembuat AI</span></div>
+                <div class="menu-item" onclick="showAlert('Alat foto')"><div class="icon">🖼️</div><span>Alat foto</span></div>
+                <div class="menu-item" onclick="showAlert('Ambil gambar')"><div class="icon">📷</div><span>Ambil gambar</span></div>
+                <div class="menu-item" onclick="showAlert('Sempurnakan')"><div class="icon">🪄</div><span>Sempurnakan</span></div>
+                <div class="menu-item" onclick="showAlert('Pembuat sampul')"><div class="icon">🎨</div><span>Pembuat sampul</span></div>
+                <div class="menu-item" onclick="showAlert('Keterangan')"><div class="icon">📝</div><span>Keterangan</span></div>
+                <div class="menu-item" onclick="showAlert('Pemotong klip')"><div class="icon">✂️</div><span>Pemotong klip</span></div>
+                <div class="menu-item" onclick="showAlert('Hapus latar')"><div class="icon">👤</div><span>Hapus latar</span></div>
+                <div class="menu-item" onclick="showAlert('Editor foto')"><div class="icon">🖼️</div><span>Editor foto AI</span></div>
+                <div class="menu-item" onclick="showAlert('Ruang')"><div class="icon">☁️</div><span>Ruang</span></div>
             </div>
-            <div class="avatar">👤</div>
         </div>
         
-        <div class="content-area">
-            <!-- TAB HOME -->
-            <div id="tab-home" class="tab-page active">
-                <div class="promo-banner">
-                    <div class="promo-text">
-                        <h3>Selamat Datang, Kreator!</h3>
-                        <p>Akun Pro Anda telah aktif.</p>
-                    </div>
-                    <span style="font-size:24px;">👑</span>
-                </div>
-                <div class="new-video-btn" onclick="showFakeAlert('Fitur Edit Video membutuhkan akses galeri lengkap.')">
-                    <div class="plus-icon">+</div>
-                    <div class="text">Video Baru</div>
-                </div>
-                <div class="section-title">Menu Utama</div>
-                <div class="grid">
-                    <div class="menu-card" onclick="showFakeAlert('Membuka Project...')">
-                        <div class="menu-icon">📂</div><div class="menu-text">Project Saya</div>
-                    </div>
-                    <div class="menu-card" onclick="showFakeAlert('Membuka Efek AI...')">
-                        <div class="menu-icon">✨</div><div class="menu-text">Efek AI</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB EDIT -->
-            <div id="tab-edit" class="tab-page">
-                <h2>Mulai Edit</h2>
-                <p style="color:#888; margin-top:10px;">Pilih media dari galeri untuk memulai.</p>
-                <button class="btn btn-primary" style="margin-top:20px;" onclick="showFakeAlert('Memilih media...')">Pilih Media</button>
-            </div>
-
-            <!-- TAB TEMPLATE -->
-            <div id="tab-template" class="tab-page">
-                <h2>Template Populer</h2>
-                <div class="grid" style="margin-top:20px;">
-                    <div class="menu-card" onclick="showFakeAlert('Memuat template...')"><div class="menu-icon">🔥</div><div class="menu-text">Trending</div></div>
-                    <div class="menu-card" onclick="showFakeAlert('Memuat template...')"><div class="menu-icon">🎵</div><div class="menu-text">Musik</div></div>
-                </div>
-            </div>
-
-            <!-- TAB AI -->
-            <div id="tab-ai" class="tab-page">
-                <h2>CapCut AI Lab</h2>
-                <p style="color:#888; margin-top:10px;">Fitur eksklusif pengguna Pro.</p>
-                <button class="btn btn-primary" style="margin-top:20px; background:#00e5ff; color:#000;" onclick="showFakeAlert('AI sedang sibuk...')">Coba AI</button>
-            </div>
-
-            <!-- TAB PROFIL -->
-            <div id="tab-profile" class="tab-page">
-                <h2>Profil Saya</h2>
-                <div class="promo-banner" style="margin-top:20px;">
-                    <div class="promo-text"><h3>Status: PRO</h3><p>Berlaku Selamanya</p></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- BOTTOM NAV -->
-        <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchTab('home', this)"><div class="nav-icon">🏠</div>Beranda</div>
-            <div class="nav-item" onclick="switchTab('edit', this)"><div class="nav-icon">✂️</div>Edit</div>
-            <div class="nav-item" onclick="switchTab('template', this)"><div class="nav-icon">📋</div>Template</div>
-            <div class="nav-item" onclick="switchTab('ai', this)"><div class="nav-icon">✨</div>Lab AI</div>
-            <div class="nav-item" onclick="switchTab('profile', this)"><div class="nav-icon">👤</div>Profil</div>
+        <!-- Iklan Pop-up Kanan Bawah -->
+        <div class="floating-ad" onclick="this.style.display='none'">
+            <div class="close-ad">✕</div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Butterbear_Logo.png/200px-Butterbear_Logo.png" alt="Ad">
         </div>
     </div>
 
-    <!-- FAKE ALERT -->
-    <div id="fakeAlert" class="fake-alert"></div>
+    <!-- TAB 2: TEMPLATE -->
+    <div id="tab-template" class="tab-content">
+        <div class="template-header">
+            <div class="search-bar">Cari CapCut <span>🔍</span></div>
+            <div class="autocut-icon">⚡ AutoCut</div>
+        </div>
+        <div class="template-tabs">
+            <button class="t-tab">Mengikuti</button>
+            <button class="t-tab active">For you</button>
+            <button class="t-tab">Seedance 2.0 🔥</button>
+            <button class="t-tab">Selfie</button>
+        </div>
+        <div class="template-grid">
+            <!-- Item Template -->
+            <div class="t-card">
+                <img src="https://picsum.photos/300/500?random=1" alt="Template">
+                <div class="t-info">
+                    <h3>JJ hihuu kece</h3>
+                    <p>👤 jarjit • ✂️ 88.1K</p>
+                </div>
+            </div>
+            <div class="t-card">
+                <img src="https://picsum.photos/300/500?random=2" alt="Template">
+                <div class="t-info">
+                    <h3>8 Clips Videos</h3>
+                    <p>👤 AZTEMPLATEID.. • ✂️ 7.3K</p>
+                </div>
+            </div>
+            <div class="t-card">
+                <img src="https://picsum.photos/300/500?random=3" alt="Template">
+                <div class="t-info">
+                    <h3>Kamu tu ga pernah serius</h3>
+                    <p>👤 viral_aja • ✂️ 12K</p>
+                </div>
+            </div>
+            <div class="t-card">
+                <img src="https://picsum.photos/300/500?random=4" alt="Template">
+                <div class="t-info">
+                    <h3>Sedikit Mentega</h3>
+                    <p>👤 Capcut resmi • ✂️ 45K</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- MEMANGGIL FILE JS (Taruh di paling bawah) -->
+    <!-- TAB 3: LAB AI -->
+    <div id="tab-ai" class="tab-content">
+        <div class="ai-header">
+            <div class="ai-points">✨ 0</div>
+            <div class="ai-history">↺</div>
+        </div>
+        <h1 class="ai-title">Apa yang akan kita buat hari ini?</h1>
+        
+        <div class="ai-remix-card" onclick="showAlert('Remix konten viral')">
+            <div class="remix-images">
+                <img src="https://picsum.photos/100/150?random=5">
+                <img src="https://picsum.photos/100/150?random=6">
+                <img src="https://picsum.photos/100/150?random=7">
+                <img src="https://picsum.photos/100/150?random=8">
+                <img src="https://picsum.photos/100/150?random=9">
+            </div>
+            <div class="remix-text">Remix konten viral <span>></span></div>
+        </div>
+
+        <div class="ai-actions">
+            <button onclick="showAlert('Edit foto cepat')">📸 Edit foto cepat</button>
+            <button onclick="showAlert('AutoCut')">⚡ AutoCut</button>
+            <button onclick="showAlert('Buat video AI')">🎬 Buat video AI</button>
+            <button onclick="showAlert('Seedance 2.5')">🪄 Coba Seedance 2.5 Flash</button>
+        </div>
+
+        <div class="ai-input-box">
+            <input type="text" placeholder="Ubah Foto jadi Video Bergerak">
+            <div class="ai-input-actions">
+                <button>+</button>
+                <button>⚙️</button>
+                <button class="mic-btn">🎙️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: PUSTAKA -->
+    <div id="tab-library" class="tab-content">
+        <div class="lib-header">
+            <h1>Pustaka</h1>
+            <div class="lib-icons">🔍 ⏱️ ⋮</div>
+        </div>
+        <div class="lib-tabs">
+            <span class="active">Proyek</span>
+            <span>Dihasilkan</span>
+            <span>Ruang</span>
+            <span>Galeri</span>
+            <span>Sampah</span>
+        </div>
+        <div class="lib-filters">
+            <button class="active">Semua</button>
+            <button>Video</button>
+            <button>Foto</button>
+            <button>Template</button>
+            <button>Kamera</button>
+        </div>
+        <div class="lib-empty">
+            <div class="empty-icon">📁</div>
+            <h2>Belum ada proyek</h2>
+            <p>Proyek Anda akan muncul di sini.<br>Mulai buat sekarang.</p>
+            <button class="btn-create">+ Buat</button>
+        </div>
+    </div>
+
+    <!-- TAB 5: SAYA (PROFIL) -->
+    <div id="tab-profile" class="tab-content">
+        <div class="profile-header">
+            <div class="settings-icon">⚙️</div>
+        </div>
+        <div class="profile-user">
+            <div class="avatar-large">👤</div>
+            <div class="user-info">
+                <h2>Ketuk untuk masuk</h2>
+                <p>untuk menyinkronkan proyek dan tem... ></p>
+            </div>
+        </div>
+
+        <div class="pro-card">
+            <div class="pro-title">
+                <h3>💎 Standar</h3>
+                <p>Nikmati Standar selama 7 hari dengan b...</p>
+            </div>
+            <button class="btn-pro">Dapatkan uji coba gratis</button>
+            <div class="pro-features">
+                <div><span>📄</span>Materi</div>
+                <div><span>🛠️</span>Alat Pro</div>
+                <div><span>✨</span>Efek AI</div>
+                <div><span>💆</span>Retouch</div>
+            </div>
+        </div>
+
+        <div class="profile-menu">
+            <div class="p-menu-item">⏱️ Lihat riwayat <span>></span></div>
+            <div class="p-menu-item">❓ Pusat Bantuan <span>></span></div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('edit', this)">
+            <span class="nav-icon">✂️</span>
+            <span class="nav-text">Edit</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('template', this)">
+            <span class="nav-icon">📱</span>
+            <span class="nav-text">Template</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('ai', this)">
+            <span class="nav-icon">✨</span>
+            <span class="nav-text">Lab AI</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('library', this)">
+            <span class="nav-icon">📁</span>
+            <span class="nav-text">Pustaka</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile', this)">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Saya</span>
+        </div>
+    </div>
+
+    <!-- CUSTOM ALERT -->
+    <div id="custom-alert" class="custom-alert">
+        <p id="alert-text">Pesan</p>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
